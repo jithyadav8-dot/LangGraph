@@ -32,7 +32,8 @@ Checkpointing and state history inspection across graph executions.
 Stateful multi-turn chatbot built with LangGraph's `add_messages` reducer and `MemorySaver` checkpointer, plus a Streamlit UI.
 - [`chatbot.ipynb`](./chatbot/chatbot.ipynb) — Interactive CLI chatbot prototype (`chatState`, `chat_node`, `MemorySaver`, `gpt-4o-mini`) with `thread_id`-based conversation memory.
 - [`langgraph_backend.py`](./chatbot/langgraph_backend.py) — Compiled LangGraph chatbot backend (`chatbot`) exported as an importable Python module.
-- [`streamlit_frontend.py`](./chatbot/streamlit_frontend.py) — Streamlit chat interface (`st.chat_message`, `st.chat_input`, `st.session_state`) connected to `langgraph_backend.py`.
+- [`streamlit_frontend.py`](./chatbot/streamlit_frontend.py) — Streamlit chat interface (`st.chat_message`, `st.chat_input`, `st.session_state`) connected to `langgraph_backend.py` using `chatbot.invoke`.
+- [`streamlit_frontend_streaming.py`](./chatbot/streamlit_frontend_streaming.py) — Streaming Streamlit chat interface using `chatbot.stream(..., stream_mode="messages")` and `st.write_stream` for real-time token output.
 
 ## Setup
 
@@ -44,7 +45,9 @@ Stateful multi-turn chatbot built with LangGraph's `add_messages` reducer and `M
    ```env
    OPENAI_API_KEY=your_api_key_here
    ```
-3. Open any notebook and select your Python kernel to run the cells, or launch the Streamlit chatbot UI:
+3. Open any notebook and select your Python kernel to run the cells, or launch either Streamlit chatbot UI:
    ```bash
    streamlit run chatbot/streamlit_frontend.py
+   # or with real-time token streaming:
+   streamlit run chatbot/streamlit_frontend_streaming.py
    ```
