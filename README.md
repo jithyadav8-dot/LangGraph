@@ -34,6 +34,7 @@ Stateful multi-turn chatbot built with LangGraph's `add_messages` reducer and `M
 - [`langgraph_backend.py`](./chatbot/langgraph_backend.py) — Compiled LangGraph chatbot backend (`chatbot`) exported as an importable Python module.
 - [`streamlit_frontend.py`](./chatbot/streamlit_frontend.py) — Streamlit chat interface (`st.chat_message`, `st.chat_input`, `st.session_state`) connected to `langgraph_backend.py` using `chatbot.invoke`.
 - [`streamlit_frontend_streaming.py`](./chatbot/streamlit_frontend_streaming.py) — Streaming Streamlit chat interface using `chatbot.stream(..., stream_mode="messages")` and `st.write_stream` for real-time token output.
+- [`streamlit_frontend_threading.py`](./chatbot/streamlit_frontend_threading.py) — Multi-thread Streamlit chat interface with sidebar **New Chat** (`uuid4` thread IDs), conversation history switching via `chatbot.get_state(...)`, and real-time token streaming.
 
 ## Setup
 
@@ -45,9 +46,11 @@ Stateful multi-turn chatbot built with LangGraph's `add_messages` reducer and `M
    ```env
    OPENAI_API_KEY=your_api_key_here
    ```
-3. Open any notebook and select your Python kernel to run the cells, or launch either Streamlit chatbot UI:
+3. Open any notebook and select your Python kernel to run the cells, or launch any of the Streamlit chatbot UIs:
    ```bash
    streamlit run chatbot/streamlit_frontend.py
-   # or with real-time token streaming:
+   # with real-time token streaming:
    streamlit run chatbot/streamlit_frontend_streaming.py
+   # with multi-thread conversation history & sidebar switching:
+   streamlit run chatbot/streamlit_frontend_threading.py
    ```
