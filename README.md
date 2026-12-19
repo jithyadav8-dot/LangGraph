@@ -1,6 +1,6 @@
 # LangGraph Workflows
 
-A collection of Jupyter notebooks exploring core **LangGraph** workflow patterns—from basic sequential chains to parallel execution, conditional branching, iterative refinement loops, and state persistence.
+A collection of Jupyter notebooks and a Streamlit chatbot app exploring core **LangGraph** workflow patterns—from basic sequential chains to parallel execution, conditional branching, iterative refinement loops, state persistence, and multi-turn chat.
 
 ## Repository Contents
 
@@ -29,16 +29,22 @@ Checkpointing and state history inspection across graph executions.
 - [`persistence.ipynb`](./persistence/persistence.ipynb) — Joke generator and explainer (`jokeState`) configured with `InMemorySaver` and `thread_id`, demonstrating `get_state` and `get_state_history`.
 
 ### 6. [`chatbot/`](./chatbot)
-- [`chatbot.ipynb`](./chatbot/chatbot.ipynb) — Placeholder notebook (currently empty) for upcoming chatbot workflow work.
+Stateful multi-turn chatbot built with LangGraph's `add_messages` reducer and `MemorySaver` checkpointer, plus a Streamlit UI.
+- [`chatbot.ipynb`](./chatbot/chatbot.ipynb) — Interactive CLI chatbot prototype (`chatState`, `chat_node`, `MemorySaver`, `gpt-4o-mini`) with `thread_id`-based conversation memory.
+- [`langgraph_backend.py`](./chatbot/langgraph_backend.py) — Compiled LangGraph chatbot backend (`chatbot`) exported as an importable Python module.
+- [`streamlit_frontend.py`](./chatbot/streamlit_frontend.py) — Streamlit chat interface (`st.chat_message`, `st.chat_input`, `st.session_state`) connected to `langgraph_backend.py`.
 
 ## Setup
 
 1. Create and activate a Python virtual environment, then install dependencies:
    ```bash
-   pip install langgraph langchain-openai langchain-core python-dotenv pydantic ipykernel
+   pip install langgraph langchain-openai langchain-core python-dotenv pydantic ipykernel streamlit
    ```
 2. Add a `.env` file in the root directory with your OpenAI API key:
    ```env
    OPENAI_API_KEY=your_api_key_here
    ```
-3. Open any notebook and select your Python kernel to run the cells.
+3. Open any notebook and select your Python kernel to run the cells, or launch the Streamlit chatbot UI:
+   ```bash
+   streamlit run chatbot/streamlit_frontend.py
+   ```
