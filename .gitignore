@@ -15,6 +15,13 @@ __pycache__/
 # Jupyter checkpoints
 .ipynb_checkpoints/
 
+# Local SQLite databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
 # OS files
 .DS_Store
 Thumbs.db

@@ -35,12 +35,15 @@ Stateful multi-turn chatbot built with LangGraph's `add_messages` reducer and `M
 - [`streamlit_frontend.py`](./chatbot/streamlit_frontend.py) — Streamlit chat interface (`st.chat_message`, `st.chat_input`, `st.session_state`) connected to `langgraph_backend.py` using `chatbot.invoke`.
 - [`streamlit_frontend_streaming.py`](./chatbot/streamlit_frontend_streaming.py) — Streaming Streamlit chat interface using `chatbot.stream(..., stream_mode="messages")` and `st.write_stream` for real-time token output.
 - [`streamlit_frontend_threading.py`](./chatbot/streamlit_frontend_threading.py) — Multi-thread Streamlit chat interface with sidebar **New Chat** (`uuid4` thread IDs), conversation history switching via `chatbot.get_state(...)`, and real-time token streaming.
+- [`chatabot with database/`](./chatbot/chatabot%20with%20database) — SQLite-persisted version of the multi-thread chatbot so conversations survive app restarts:
+  - [`langgraph_backend.py`](./chatbot/chatabot%20with%20database/langgraph_backend.py) — `SqliteSaver` checkpointer backed by `chatbot.db` and `retrieve_all_threads()` helper.
+  - [`streamlit_frontend_db.py`](./chatbot/chatabot%20with%20database/streamlit_frontend_db.py) — Streamlit UI loading persisted threads from SQLite on startup with streaming responses.
 
 ## Setup
 
 1. Create and activate a Python virtual environment, then install dependencies:
    ```bash
-   pip install langgraph langchain-openai langchain-core python-dotenv pydantic ipykernel streamlit
+   pip install langgraph langgraph-checkpoint-sqlite langchain-openai langchain-core python-dotenv pydantic ipykernel streamlit
    ```
 2. Add a `.env` file in the root directory with your OpenAI API key:
    ```env
@@ -53,4 +56,6 @@ Stateful multi-turn chatbot built with LangGraph's `add_messages` reducer and `M
    streamlit run chatbot/streamlit_frontend_streaming.py
    # with multi-thread conversation history & sidebar switching:
    streamlit run chatbot/streamlit_frontend_threading.py
+   # with SQLite-persisted conversation threads:
+   streamlit run "chatbot/chatabot with database/streamlit_frontend_db.py"
    ```
