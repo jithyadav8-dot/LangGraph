@@ -15,12 +15,13 @@ __pycache__/
 # Jupyter checkpoints
 .ipynb_checkpoints/
 
-# Local SQLite databases
+# Local SQLite databases & vector index caches
 *.db
 *.db-wal
 *.db-shm
 *.sqlite
 *.sqlite3
+.indices/
 
 # OS files
 .DS_Store

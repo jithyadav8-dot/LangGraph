@@ -1,6 +1,6 @@
 # LangGraph Workflows
 
-A collection of Jupyter notebooks and a Streamlit chatbot app exploring core **LangGraph** workflow patterns—from basic sequential chains to parallel execution, conditional branching, iterative refinement loops, state persistence, and multi-turn chat.
+A collection of Jupyter notebooks, a Streamlit chatbot app, and LangSmith tracing examples exploring core **LangGraph** and **LangChain** workflow patterns—from basic sequential chains to parallel execution, conditional branching, iterative refinement loops, state persistence, multi-turn chat, RAG, and observability.
 
 ## Repository Contents
 
@@ -39,18 +39,35 @@ Stateful multi-turn chatbot built with LangGraph's `add_messages` reducer and `M
   - [`langgraph_backend.py`](./chatbot/chatabot%20with%20database/langgraph_backend.py) — `SqliteSaver` checkpointer backed by `chatbot.db` and `retrieve_all_threads()` helper.
   - [`streamlit_frontend_db.py`](./chatbot/chatabot%20with%20database/streamlit_frontend_db.py) — Streamlit UI loading persisted threads from SQLite on startup with streaming responses.
 
+### 7. [`langsmith/`](./langsmith)
+LangSmith observability, `@traceable` spans, RAG tracing, ReAct agents, and traced LangGraph execution.
+- [`1_simple_llm_call.py`](./langsmith/1_simple_llm_call.py) — Single-step LCEL chain (`PromptTemplate | ChatOpenAI | StrOutputParser`) traced in LangSmith.
+- [`2_sequential_chain.py`](./langsmith/2_sequential_chain.py) — Two-step sequential LCEL chain generating a report and a 5-point summary (`gpt-4o-mini`).
+- [`3_rag_v1.py`](./langsmith/3_rag_v1.py) — Basic PDF RAG pipeline over `islr.pdf` using `PyPDFLoader`, `RecursiveCharacterTextSplitter`, `OpenAIEmbeddings` (`text-embedding-3-small`), and `FAISS`.
+- [`3_rag_v2.py`](./langsmith/3_rag_v2.py) — Adds LangSmith `@traceable` spans (`load_pdf`, `split_documents`, `build_vectorstore`, `setup_pipeline`) and named query runs (`pdf_rag_query`).
+- [`3_rag_v3.py`](./langsmith/3_rag_v3.py) — Groups index setup and QA under a single root `@traceable(name="pdf_rag_full_run")` trace with `tags`.
+- [`3_rag_v4.py`](./langsmith/3_rag_v4.py) — Adds SHA-256 PDF fingerprinting and persistent local FAISS index caching under `.indices/`.
+- [`4_agent.py`](./langsmith/4_agent.py) — ReAct agent (`create_react_agent`, `AgentExecutor`, `hub.pull("hwchase17/react")`) with `DuckDuckGoSearchRun` and a custom `get_weather_data` tool.
+- [`5_langgraph.py`](./langsmith/5_langgraph.py) — Parallel LangGraph essay evaluator (`UPSCState`, `EvaluationSchema`) combining `@traceable` node spans with run `tags` and `metadata`.
+
 ## Setup
 
 1. Create and activate a Python virtual environment, then install dependencies:
    ```bash
-   pip install langgraph langgraph-checkpoint-sqlite langchain-openai langchain-core python-dotenv pydantic ipykernel streamlit
+   pip install langgraph langgraph-checkpoint-sqlite langchain langchain-community langchain-openai langchain-core langsmith faiss-cpu pypdf duckduckgo-search python-dotenv pydantic ipykernel streamlit
    ```
-2. Add a `.env` file in the root directory with your OpenAI API key:
+2. Add a `.env` file in the root directory with your OpenAI API key (and optional LangSmith tracing variables):
    ```env
    OPENAI_API_KEY=your_api_key_here
+   LANGCHAIN_TRACING_V2=true
+   LANGCHAIN_ENDPOINT=https://api.smith.langchain.com
+   LANGCHAIN_API_KEY=your_langsmith_api_key_here
+   LANGCHAIN_PROJECT=langsmith-demo
    ```
-3. Open any notebook and select your Python kernel to run the cells, or launch any of the Streamlit chatbot UIs:
+3. Open any notebook and select your Python kernel to run the cells, run any `langsmith/*.py` script, or launch any of the Streamlit chatbot UIs:
    ```bash
+   python langsmith/5_langgraph.py
+
    streamlit run chatbot/streamlit_frontend.py
    # with real-time token streaming:
    streamlit run chatbot/streamlit_frontend_streaming.py
